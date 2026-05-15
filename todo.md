@@ -15,3 +15,12 @@
 - [x] Add AsyncStorage persistence for onboarding seen state and saved rooms
 - [x] Add sample Feng Shui guidance data (mock recommendations)
 - [x] Polish animations and transitions
+
+## AI Integration — Real Feng Shui Recommendations
+
+- [x] Review server LLM capabilities and set up the API integration
+- [x] Build image picker and camera integration for the Scan screen
+- [x] Create server endpoint to process room photos and generate Feng Shui recommendations
+- [x] Wire Scan screen to send images to the LLM and parse recommendations
+- [x] Build a loading and result display flow in the Guidance Player
+- [x] Test end-to-end AI flow and save checkpoint

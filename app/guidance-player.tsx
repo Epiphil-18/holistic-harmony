@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   View,
   Text,
@@ -33,8 +33,16 @@ const ACTION_DESCRIPTION: Record<string, string> = {
   replace: "Swap this for something that serves you better",
 };
 
-function CompletionScreen({ onDone }: { onDone: () => void }) {
+function CompletionScreen({
+  onDone,
+  chiScore,
+}: {
+  onDone: () => void;
+  chiScore?: number;
+}) {
   const colors = useColors();
+  const improvement = chiScore ? Math.min(40, Math.round(chiScore * 0.4)) : 24;
+
   return (
     <View style={[styles.completionContainer, { backgroundColor: colors.background }]}>
       <Text style={styles.completionEmoji}>✨</Text>
@@ -42,12 +50,16 @@ function CompletionScreen({ onDone }: { onDone: () => void }) {
         Guidance Complete
       </Text>
       <Text style={[styles.completionSub, { color: colors.muted }]}>
-        You've reviewed all {SAMPLE_GUIDANCE.length} Feng Shui recommendations for this space.
+        You've reviewed all recommendations for this space.
       </Text>
       <View style={[styles.scoreImprovement, { backgroundColor: "#D8A94F22", borderColor: "#D8A94F44" }]}>
         <Text style={[styles.scoreLabel, { color: "#D8A94F" }]}>Potential Chi Improvement</Text>
-        <Text style={[styles.scoreValue, { color: "#D8A94F" }]}>+24 points</Text>
-        <Text style={[styles.scoreRange, { color: "#D8A94F" }]}>62 → 86</Text>
+        <Text style={[styles.scoreValue, { color: "#D8A94F" }]}>+{improvement} points</Text>
+        {chiScore && (
+          <Text style={[styles.scoreRange, { color: "#D8A94F" }]}>
+            {chiScore} → {Math.min(100, chiScore + improvement)}
+          </Text>
+        )}
       </View>
       <Text style={[styles.completionNote, { color: colors.muted }]}>
         Start with the high-priority steps first. Even completing one change will shift the energy of your space.
@@ -68,13 +80,30 @@ function CompletionScreen({ onDone }: { onDone: () => void }) {
 export default function GuidancePlayerScreen() {
   const colors = useColors();
   const router = useRouter();
-  const { roomId } = useLocalSearchParams<{ roomId: string }>();
+  const { roomId, analysis } = useLocalSearchParams<{
+    roomId: string;
+    analysis?: string;
+  }>();
   const [currentStep, setCurrentStep] = useState(0);
   const [whyExpanded, setWhyExpanded] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [doneSteps, setDoneSteps] = useState<Set<number>>(new Set());
 
-  const steps = SAMPLE_GUIDANCE;
+  // Parse AI analysis if provided, otherwise use sample data
+  const analysisData = useMemo(() => {
+    if (analysis) {
+      try {
+        return JSON.parse(analysis);
+      } catch (e) {
+        console.error("Failed to parse analysis:", e);
+        return null;
+      }
+    }
+    return null;
+  }, [analysis]);
+
+  const steps: GuidanceStep[] = analysisData?.recommendations || SAMPLE_GUIDANCE;
+  const chiScore = analysisData?.chiScore;
   const step = steps[currentStep];
   const progress = (currentStep / steps.length) * 100;
 
@@ -109,7 +138,7 @@ export default function GuidancePlayerScreen() {
   if (completed) {
     return (
       <ScreenContainer containerClassName="bg-background">
-        <CompletionScreen onDone={() => router.replace("/(tabs)")} />
+        <CompletionScreen onDone={() => router.replace("/(tabs)")} chiScore={chiScore} />
       </ScreenContainer>
     );
   }
@@ -155,7 +184,10 @@ export default function GuidancePlayerScreen() {
           {steps.map((s, i) => (
             <TouchableOpacity
               key={s.id}
-              onPress={() => { setCurrentStep(i); setWhyExpanded(false); }}
+              onPress={() => {
+                setCurrentStep(i);
+                setWhyExpanded(false);
+              }}
               activeOpacity={0.7}
             >
               <View
