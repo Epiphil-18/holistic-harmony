@@ -1,8 +1,8 @@
-# LumaQi — Mobile App Interface Design
+# QiSpace — Mobile App Interface Design
 
 ## App Identity
 
-**Name:** LumaQi  
+**Name:** QiSpace  
 **Tagline:** Feng Shui AI for a better flow  
 **Platform:** iOS / Android (React Native / Expo)  
 **Orientation:** Portrait only (9:16)

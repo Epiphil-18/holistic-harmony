@@ -28,11 +28,11 @@ const schemeFromBundleId = `manus${timestamp}`;
 
 const env = {
   // App branding - update these values directly (do not use env vars)
-  appName: "LumaQi",
-  appSlug: "lumaqi_mobile",
+  appName: "QiSpace",
+  appSlug: "qispace",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663661736000/JNoQHbPyKVUZNvrf.png",
+  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663661736000/FT8QcsxzCXdq2hQWebmKEq/qispace_logo-bAhHjT2Z3UNVeygEtTJcNa.png",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,

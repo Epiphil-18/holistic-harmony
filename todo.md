@@ -1,6 +1,6 @@
-# LumaQi — Project TODO
+# QiSpace — Project TODO
 
-- [x] Apply LumaQi brand colors to theme.config.js
+- [x] Apply QiSpace brand colors to theme.config.js
 - [x] Update app.config.ts with app name, logo URL, and branding
 - [x] Copy generated logo to all required asset locations
 - [x] Add all tab icons to icon-symbol.tsx
@@ -24,3 +24,11 @@
 - [x] Wire Scan screen to send images to the LLM and parse recommendations
 - [x] Build a loading and result display flow in the Guidance Player
 - [x] Test end-to-end AI flow and save checkpoint
+
+## App Rename — LumaQi → QiSpace
+
+- [x] Update app.config.ts with QiSpace name and branding
+- [x] Generate new QiSpace logo and update all asset references
+- [x] Update design.md to reference QiSpace
+- [x] Update all code comments and branding references
+- [x] Test build and save checkpoint
