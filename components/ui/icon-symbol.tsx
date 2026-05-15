@@ -19,12 +19,12 @@ const MAPPING = {
   "paperplane.fill": "send",
   "chevron.left.forwardslash.chevron.right": "code",
   "chevron.right": "chevron-right",
-  // LumaQi tab icons
+  // QiSpace tab icons
   "camera.fill": "camera-alt",
   "leaf.fill": "eco",
   "person.fill": "person",
   "sparkles": "auto-awesome",
-  // LumaQi UI icons
+  // QiSpace UI icons
   "arrow.right": "arrow-forward",
   "arrow.left": "arrow-back",
   "checkmark.circle.fill": "check-circle",

@@ -70,7 +70,7 @@ Home → Profile tab → View saved rooms → Tap a room → Guidance Player (re
 - CTA: "Begin Your Space Journey" → Home
 
 ### Home
-- Top: greeting + LumaQi logo mark
+- Top: greeting + QiSpace logo mark
 - Room Readiness Score card (circular progress, 0–100 Chi score)
 - "Scan a Room" primary CTA button
 - Daily Feng Shui Tip card (scrollable)

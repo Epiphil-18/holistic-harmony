@@ -9,7 +9,7 @@ const themeColors = {
   success:    { light: '#4A8C6F', dark: '#5EAD87' },
   warning:    { light: '#D8A94F', dark: '#D8A94F' },
   error:      { light: '#B05A4A', dark: '#D4705E' },
-  // LumaQi brand extras
+  // QiSpace brand extras
   gold:       { light: '#D8A94F', dark: '#D8A94F' },
   sage:       { light: '#BFD0C1', dark: '#6A8C72' },
   clay:       { light: '#D8BFA6', dark: '#8C7060' },

@@ -20,14 +20,14 @@ const SLIDES = [
     id: 1,
     emoji: "🏠",
     headline: "Your space shapes your energy",
-    body: "Feng Shui is the ancient art of arranging your personal space to support calm, clarity, and well-being. LumaQi makes it simple, practical, and personal.",
+    body: "Feng Shui is the ancient art of arranging your personal space to support calm, clarity, and well-being. QiSpace makes it simple, practical, and personal.",
     accent: "#BFD0C1",
   },
   {
     id: 2,
     emoji: "📷",
     headline: "Scan any room in 360°",
-    body: "Use your camera to capture a room. LumaQi's AI reads the layout, furniture placement, and energy flow — then tells you exactly what to move, remove, replace, or include.",
+    body: "Use your camera to capture a room. QiSpace's AI reads the layout, furniture placement, and energy flow — then tells you exactly what to move, remove, replace, or include.",
     accent: "#D8A94F",
   },
   {
@@ -54,7 +54,7 @@ export default function OnboardingScreen() {
   };
 
   const handleBegin = async () => {
-    await AsyncStorage.setItem("lumaqi_onboarded", "true");
+    await AsyncStorage.setItem("qispace_onboarded", "true");
     router.replace("/(tabs)");
   };
 
@@ -75,7 +75,7 @@ export default function OnboardingScreen() {
             style={styles.logo}
             resizeMode="contain"
           />
-          <Text style={[styles.logoText, { color: colors.foreground }]}>LumaQi</Text>
+          <Text style={[styles.logoText, { color: colors.foreground }]}>QiSpace</Text>
         </View>
 
         {/* Slides */}

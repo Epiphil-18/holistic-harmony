@@ -19,7 +19,7 @@ function RootLayoutNav() {
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
 
   useEffect(() => {
-    AsyncStorage.getItem("lumaqi_onboarded").then((val) => {
+    AsyncStorage.getItem("qispace_onboarded").then((val) => {
       setOnboarded(val === "true");
     });
   }, []);

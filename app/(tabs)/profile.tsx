@@ -20,7 +20,7 @@ export default function ProfileScreen() {
   const [tone, setTone] = useState<"gentle" | "direct" | "detailed">("gentle");
 
   const handleResetOnboarding = async () => {
-    await AsyncStorage.removeItem("lumaqi_onboarded");
+    await AsyncStorage.removeItem("qispace_onboarded");
     router.replace("/onboarding");
   };
 
@@ -181,7 +181,7 @@ export default function ProfileScreen() {
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
           <View style={styles.settingRow}>
             <Text style={[styles.settingLabel, { color: colors.muted }]}>Version</Text>
-            <Text style={[styles.settingValue, { color: colors.muted }]}>LumaQi 1.0</Text>
+            <Text style={[styles.settingValue, { color: colors.muted }]}>QiSpace 1.0</Text>
           </View>
         </View>
 
@@ -189,7 +189,7 @@ export default function ProfileScreen() {
         <View style={[styles.aboutCard, { backgroundColor: "#BFD0C122", borderColor: "#BFD0C144" }]}>
           <Text style={styles.aboutEmoji}>🌿</Text>
           <Text style={[styles.aboutText, { color: colors.foreground }]}>
-            LumaQi — Feng Shui AI for a better flow
+            QiSpace — Feng Shui AI for a better flow
           </Text>
           <Text style={[styles.aboutSub, { color: colors.muted }]}>
             Helping you harmonize your personal space, one room at a time.

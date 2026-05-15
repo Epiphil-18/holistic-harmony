@@ -25,7 +25,7 @@
 - [x] Build a loading and result display flow in the Guidance Player
 - [x] Test end-to-end AI flow and save checkpoint
 
-## App Rename — LumaQi → QiSpace
+## App Rename — QiSpace → QiSpace
 
 - [x] Update app.config.ts with QiSpace name and branding
 - [x] Generate new QiSpace logo and update all asset references

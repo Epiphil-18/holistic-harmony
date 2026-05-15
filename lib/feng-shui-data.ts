@@ -1,4 +1,4 @@
-// LumaQi — Feng Shui Guidance Data
+// QiSpace — Feng Shui Guidance Data
 // Sample data for the prototype. In a real app this would come from AI analysis.
 
 export type ActionType = "move" | "remove" | "replace" | "include";
