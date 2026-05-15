@@ -1,14 +1,21 @@
 /** @type {const} */
 const themeColors = {
-  primary: { light: '#0a7ea4', dark: '#0a7ea4' },
-  background: { light: '#ffffff', dark: '#151718' },
-  surface: { light: '#f5f5f5', dark: '#1e2022' },
-  foreground: { light: '#11181C', dark: '#ECEDEE' },
-  muted: { light: '#687076', dark: '#9BA1A6' },
-  border: { light: '#E5E7EB', dark: '#334155' },
-  success: { light: '#22C55E', dark: '#4ADE80' },
-  warning: { light: '#F59E0B', dark: '#FBBF24' },
-  error: { light: '#EF4444', dark: '#F87171' },
+  primary:    { light: '#263D35', dark: '#BFD0C1' },
+  background: { light: '#F8F3EA', dark: '#1A1C18' },
+  surface:    { light: '#EEEAE0', dark: '#252822' },
+  foreground: { light: '#263D35', dark: '#E8E4D9' },
+  muted:      { light: '#7A8C7F', dark: '#8A9A8E' },
+  border:     { light: '#D8D2C6', dark: '#3A3D36' },
+  success:    { light: '#4A8C6F', dark: '#5EAD87' },
+  warning:    { light: '#D8A94F', dark: '#D8A94F' },
+  error:      { light: '#B05A4A', dark: '#D4705E' },
+  // LumaQi brand extras
+  gold:       { light: '#D8A94F', dark: '#D8A94F' },
+  sage:       { light: '#BFD0C1', dark: '#6A8C72' },
+  clay:       { light: '#D8BFA6', dark: '#8C7060' },
+  pine:       { light: '#263D35', dark: '#BFD0C1' },
+  ivory:      { light: '#F8F3EA', dark: '#1A1C18' },
+  tint:       { light: '#263D35', dark: '#BFD0C1' },
 };
 
 module.exports = { themeColors };

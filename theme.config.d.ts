@@ -1,17 +1,24 @@
-export const themeColors: {
-  primary: { light: string; dark: string };
-  background: { light: string; dark: string };
-  surface: { light: string; dark: string };
-  foreground: { light: string; dark: string };
-  muted: { light: string; dark: string };
-  border: { light: string; dark: string };
-  success: { light: string; dark: string };
-  warning: { light: string; dark: string };
-  error: { light: string; dark: string };
-};
+export interface ColorSwatch {
+  light: string;
+  dark: string;
+}
 
-declare const themeConfig: {
-  themeColors: typeof themeColors;
-};
+export interface ThemeColors {
+  primary: ColorSwatch;
+  background: ColorSwatch;
+  surface: ColorSwatch;
+  foreground: ColorSwatch;
+  muted: ColorSwatch;
+  border: ColorSwatch;
+  success: ColorSwatch;
+  warning: ColorSwatch;
+  error: ColorSwatch;
+  gold: ColorSwatch;
+  sage: ColorSwatch;
+  clay: ColorSwatch;
+  pine: ColorSwatch;
+  ivory: ColorSwatch;
+  tint: ColorSwatch;
+}
 
-export default themeConfig;
+export declare const themeColors: ThemeColors;

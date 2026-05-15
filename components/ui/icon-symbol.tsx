@@ -14,10 +14,45 @@ type IconSymbolName = keyof typeof MAPPING;
  * - see SF Symbols in the [SF Symbols](https://developer.apple.com/sf-symbols/) app.
  */
 const MAPPING = {
+  // Default template icons
   "house.fill": "home",
   "paperplane.fill": "send",
   "chevron.left.forwardslash.chevron.right": "code",
   "chevron.right": "chevron-right",
+  // LumaQi tab icons
+  "camera.fill": "camera-alt",
+  "leaf.fill": "eco",
+  "person.fill": "person",
+  "sparkles": "auto-awesome",
+  // LumaQi UI icons
+  "arrow.right": "arrow-forward",
+  "arrow.left": "arrow-back",
+  "checkmark.circle.fill": "check-circle",
+  "xmark.circle.fill": "cancel",
+  "info.circle": "info",
+  "star.fill": "star",
+  "heart.fill": "favorite",
+  "trash.fill": "delete",
+  "plus.circle.fill": "add-circle",
+  "arrow.2.squarepath": "swap-horiz",
+  "location.fill": "place",
+  "wand.and.stars": "auto-fix-high",
+  "chart.bar.fill": "bar-chart",
+  "gearshape.fill": "settings",
+  "bell.fill": "notifications",
+  "moon.fill": "bedtime",
+  "sun.max.fill": "wb-sunny",
+  "wind": "air",
+  "flame.fill": "local-fire-department",
+  "drop.fill": "water-drop",
+  "mountain.2.fill": "landscape",
+  "bolt.fill": "bolt",
+  "eye.fill": "visibility",
+  "square.grid.2x2.fill": "grid-view",
+  "play.fill": "play-arrow",
+  "pause.fill": "pause",
+  "forward.fill": "skip-next",
+  "backward.fill": "skip-previous",
 } as IconMapping;
 
 /**
