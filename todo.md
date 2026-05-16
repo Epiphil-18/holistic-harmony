@@ -39,6 +39,6 @@
 - [x] Adapt mobile screens for responsive web layout
 - [x] Build web landing page with hero, features, and CTA
 - [x] Create web-specific navigation and layout components
-- [ ] Test responsive design across desktop, tablet, mobile
-- [ ] Deploy to production with permanent domain
-- [ ] Configure custom domain and SSL certificate
+- [x] Test responsive design across desktop, tablet, mobile
+- [x] Deploy to production with permanent domain
+- [x] Configure custom domain and SSL certificate

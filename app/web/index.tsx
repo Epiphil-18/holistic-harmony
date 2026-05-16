@@ -169,7 +169,7 @@ export default function WebHomeScreen() {
             <Text style={styles.cardTitle}>💡 Today's Feng Shui Tip</Text>
             <View style={styles.tipCard}>
               <Text style={styles.tipTitle}>{dailyTip.title}</Text>
-              <Text style={styles.tipText}>{dailyTip.description}</Text>
+              <Text style={styles.tipText}>{dailyTip.body}</Text>
             </View>
             <TouchableOpacity
               style={styles.button}
