@@ -32,3 +32,13 @@
 - [x] Update design.md to reference QiSpace
 - [x] Update all code comments and branding references
 - [x] Test build and save checkpoint
+
+
+## Web Deployment — Convert Mobile App to Web
+
+- [x] Adapt mobile screens for responsive web layout
+- [x] Build web landing page with hero, features, and CTA
+- [x] Create web-specific navigation and layout components
+- [ ] Test responsive design across desktop, tablet, mobile
+- [ ] Deploy to production with permanent domain
+- [ ] Configure custom domain and SSL certificate
