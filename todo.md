@@ -42,3 +42,15 @@
 - [x] Test responsive design across desktop, tablet, mobile
 - [x] Deploy to production with permanent domain
 - [x] Configure custom domain and SSL certificate
+
+
+## Data Cleanup — Remove Fake Knowledge & Placeholders
+
+- [x] Remove hardcoded sample guidance steps and recommendations
+- [x] Remove fake daily tips and Feng Shui knowledge placeholders
+- [x] Remove sample Chi scores and fake room data (keep sample rooms structure only)
+- [x] Update Home screen to show empty state when no real data exists
+- [x] Update Guide screen to show empty state instead of sample guidance
+- [x] Update AR Guide to only display real AI-generated recommendations
+- [x] Update Guidance Player to handle real data only
+- [x] Test all screens with empty/real data states

@@ -5,16 +5,15 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  FlatList,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, useLocalSearchParams } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import {
-  SAMPLE_GUIDANCE,
   ACTION_COLORS,
   ACTION_LABELS,
   type ActionType,
+  type GuidanceStep,
 } from "@/lib/feng-shui-data";
 
 const FILTER_OPTIONS: { id: ActionType | "all"; label: string }[] = [
@@ -28,14 +27,49 @@ const FILTER_OPTIONS: { id: ActionType | "all"; label: string }[] = [
 export default function GuideScreen() {
   const colors = useColors();
   const router = useRouter();
+  const { roomId } = useLocalSearchParams();
   const [filter, setFilter] = useState<ActionType | "all">("all");
   const [expanded, setExpanded] = useState<string | null>(null);
 
+  // Real guidance data would come from the room or AI analysis
+  const guidance: GuidanceStep[] = [];
+
   const filtered =
     filter === "all"
-      ? SAMPLE_GUIDANCE
-      : SAMPLE_GUIDANCE.filter((g) => g.action === filter);
+      ? guidance
+      : guidance.filter((g) => g.action === filter);
 
+  // Empty state when no guidance data exists
+  if (guidance.length === 0) {
+    return (
+      <ScreenContainer containerClassName="bg-background">
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, justifyContent: "center", alignItems: "center", paddingHorizontal: 20 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={{ alignItems: "center", gap: 16 }}>
+            <Text style={{ fontSize: 64 }}>🔍</Text>
+            <Text style={[styles.emptyTitle, { color: colors.foreground }]}>
+              No Guidance Yet
+            </Text>
+            <Text style={[styles.emptyDesc, { color: colors.muted }]}>
+              Scan a room to receive AI-powered Feng Shui recommendations tailored to your space.
+            </Text>
+            <TouchableOpacity
+              style={[styles.emptyButton, { backgroundColor: colors.primary }]}
+              onPress={() => router.push("/(tabs)/scan")}
+            >
+              <Text style={[styles.emptyButtonText, { color: colors.background }]}>
+                Scan a Room
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </ScreenContainer>
+    );
+  }
+
+  // Display guidance when data exists
   return (
     <ScreenContainer containerClassName="bg-background">
       <ScrollView
@@ -48,7 +82,7 @@ export default function GuideScreen() {
             Guidance Plan
           </Text>
           <Text style={[styles.headerSub, { color: colors.muted }]}>
-            Living Room · Connection
+            Your personalized recommendations
           </Text>
         </View>
 
@@ -56,7 +90,7 @@ export default function GuideScreen() {
         <View style={[styles.progressCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.progressRow}>
             {(["move", "remove", "include", "replace"] as ActionType[]).map((a) => {
-              const count = SAMPLE_GUIDANCE.filter((g) => g.action === a).length;
+              const count = guidance.filter((g) => g.action === a).length;
               return (
                 <View key={a} style={styles.progressItem}>
                   <View style={[styles.progressDot, { backgroundColor: ACTION_COLORS[a] }]} />
@@ -70,7 +104,7 @@ export default function GuideScreen() {
           </View>
           <TouchableOpacity
             style={[styles.startBtn, { backgroundColor: colors.primary }]}
-            onPress={() => router.push({ pathname: "/guidance-player", params: { roomId: "r1" } })}
+            onPress={() => router.push({ pathname: "/guidance-player", params: { roomId } })}
             activeOpacity={0.85}
           >
             <Text style={[styles.startBtnText, { color: colors.background }]}>
@@ -258,4 +292,8 @@ const styles = StyleSheet.create({
   elementLabel: { fontSize: 12 },
   elementValue: { fontSize: 12, fontWeight: "600" },
   expandHint: { fontSize: 12, textAlign: "right" },
+  emptyTitle: { fontSize: 20, fontWeight: "600", textAlign: "center" },
+  emptyDesc: { fontSize: 14, textAlign: "center", maxWidth: 280, lineHeight: 20 },
+  emptyButton: { paddingVertical: 12, paddingHorizontal: 24, borderRadius: 8, marginTop: 16 },
+  emptyButtonText: { fontSize: 14, fontWeight: "600" },
 });

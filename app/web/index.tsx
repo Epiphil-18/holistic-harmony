@@ -1,7 +1,7 @@
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Dimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { useColors } from "@/hooks/use-colors";
-import { DAILY_TIPS, SAMPLE_ROOMS } from "@/lib/feng-shui-data";
+import { SAMPLE_ROOMS } from "@/lib/feng-shui-data";
 
 const { width } = Dimensions.get("window");
 const isDesktop = width > 768;
@@ -110,28 +110,7 @@ export default function WebHomeScreen() {
       color: colors.muted,
       fontWeight: "500",
     },
-    tipCard: {
-      backgroundColor: colors.surface,
-      borderRadius: 12,
-      padding: 20,
-      borderWidth: 1,
-      borderColor: colors.border,
-      marginBottom: 16,
-    },
-    tipTitle: {
-      fontSize: 16,
-      fontWeight: "600",
-      color: colors.foreground,
-      marginBottom: 8,
-    },
-    tipText: {
-      fontSize: 14,
-      color: colors.muted,
-      lineHeight: 20,
-    },
   });
-
-  const dailyTip = DAILY_TIPS[Math.floor(Math.random() * DAILY_TIPS.length)];
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ flexGrow: 1 }}>
@@ -140,12 +119,6 @@ export default function WebHomeScreen() {
         <View style={styles.header}>
           <Text style={styles.greeting}>Welcome to QiSpace</Text>
           <Text style={styles.subGreeting}>Your AI-powered Feng Shui guide</Text>
-        </View>
-
-        {/* Chi Score */}
-        <View style={styles.chiSection}>
-          <ChiScoreRing score={72} size={isDesktop ? 140 : 120} />
-          <Text style={styles.chiLabel}>Your Current Space Chi</Text>
         </View>
 
         {/* Main Grid */}
@@ -164,18 +137,17 @@ export default function WebHomeScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Daily Tip Card */}
+          {/* How It Works Card */}
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>💡 Today's Feng Shui Tip</Text>
-            <View style={styles.tipCard}>
-              <Text style={styles.tipTitle}>{dailyTip.title}</Text>
-              <Text style={styles.tipText}>{dailyTip.body}</Text>
-            </View>
+            <Text style={styles.cardTitle}>💡 How It Works</Text>
+            <Text style={styles.cardDesc}>
+              Upload a photo of your room. Our AI analyzes the space using Feng Shui principles and provides actionable recommendations to improve your Chi score.
+            </Text>
             <TouchableOpacity
               style={styles.button}
-              onPress={() => router.push("/(tabs)/guide")}
+              onPress={() => router.push("/(tabs)/scan")}
             >
-              <Text style={styles.buttonText}>View All Guidance</Text>
+              <Text style={styles.buttonText}>Learn More</Text>
             </TouchableOpacity>
           </View>
 
