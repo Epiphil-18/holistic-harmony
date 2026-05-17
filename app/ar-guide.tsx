@@ -11,7 +11,7 @@ import {
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
-import { SAMPLE_GUIDANCE, ACTION_COLORS, ACTION_LABELS, type ActionType, type GuidanceStep } from "@/lib/feng-shui-data";
+import { ACTION_COLORS, ACTION_LABELS, type ActionType, type GuidanceStep } from "@/lib/feng-shui-data";
 
 const { width, height } = Dimensions.get("window");
 
@@ -25,11 +25,11 @@ interface ARMarker {
 }
 
 const AR_MARKERS: ARMarker[] = [
-  { id: "m1", action: "move", label: "Sofa", x: 22, y: 38, step: SAMPLE_GUIDANCE[0] },
-  { id: "m2", action: "remove", label: "Lamp", x: 68, y: 52, step: SAMPLE_GUIDANCE[1] },
-  { id: "m3", action: "include", label: "Plant", x: 45, y: 28, step: SAMPLE_GUIDANCE[2] },
-  { id: "m4", action: "replace", label: "Table", x: 78, y: 35, step: SAMPLE_GUIDANCE[3] },
-  { id: "m5", action: "include", label: "Light", x: 30, y: 62, step: SAMPLE_GUIDANCE[4] },
+  { id: "m1", action: "move", label: "Sofa", x: 22, y: 38, step: { id: "1", action: "move", title: "Reposition Sofa", description: "Move sofa to face the door", rationale: "Improves flow" } },
+  { id: "m2", action: "remove", label: "Lamp", x: 68, y: 52, step: { id: "2", action: "remove", title: "Remove Lamp", description: "Remove broken lamp", rationale: "Clears stagnant energy" } },
+  { id: "m3", action: "include", label: "Plant", x: 45, y: 28, step: { id: "3", action: "include", title: "Add Plant", description: "Add green plant to corner", rationale: "Brings life energy" } },
+  { id: "m4", action: "replace", label: "Mirror", x: 78, y: 35, step: { id: "4", action: "replace", title: "Replace Mirror", description: "Replace with larger mirror", rationale: "Expands space" } },
+  { id: "m5", action: "include", label: "Light", x: 30, y: 62, step: { id: "5", action: "include", title: "Add Light", description: "Add ambient lighting", rationale: "Brightens energy" } },
 ];
 
 export default function ARGuideScreen() {

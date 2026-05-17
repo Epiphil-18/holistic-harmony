@@ -11,7 +11,6 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import {
-  SAMPLE_GUIDANCE,
   ACTION_COLORS,
   ACTION_LABELS,
   type GuidanceStep,

@@ -93,7 +93,8 @@ Provide specific, actionable recommendations to improve the Chi flow and support
 
     // Parse the LLM response
     const content = response.choices[0].message.content;
-    const parsed = JSON.parse(content);
+    const contentStr = typeof content === 'string' ? content : JSON.stringify(content);
+    const parsed = JSON.parse(contentStr);
 
     // Validate and transform the response
     const recommendations: FengShuiRecommendation[] = (
