@@ -105,10 +105,14 @@ export default function ScanScreen() {
     try {
       if (!recordingVideo) {
         setRecordingVideo(true);
-        await cameraRef.current.recordAsync({
-          quality: Camera.VideoQuality["720"],
+        const video = await cameraRef.current.recordAsync({
           maxDuration: 10, // 10 second panorama video
         });
+        setRecordingVideo(false);
+        if (video?.uri) {
+          setSelectedImage(video.uri);
+          setShowCamera(false);
+        }
       }
     } catch (error) {
       Alert.alert("Recording Error", "Failed to record panorama video");
@@ -124,7 +128,7 @@ export default function ScanScreen() {
 
     setIsAnalyzing(true);
     analyzeMutation.mutate({
-      imageUri: selectedImage,
+      imageUrl: selectedImage,
       roomType: selectedRoom,
       intention: selectedIntention,
     });
