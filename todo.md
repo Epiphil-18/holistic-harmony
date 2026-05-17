@@ -54,3 +54,13 @@
 - [x] Update AR Guide to only display real AI-generated recommendations
 - [x] Update Guidance Player to handle real data only
 - [x] Test all screens with empty/real data states
+
+
+## Camera & Panorama Capture — Mobile Testing
+
+- [x] Implement camera access with expo-camera module
+- [x] Add panorama/360 video capture UI in Scan screen
+- [x] Build panorama stitching or video recording from camera
+- [x] Test camera permissions on iOS and Android
+- [ ] Push code to GitHub repository
+- [ ] Generate Expo Go QR code for device testing

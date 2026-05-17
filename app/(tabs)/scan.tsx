@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   View,
   Text,
@@ -8,9 +8,11 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
+import * as Camera from "expo-camera";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import { ROOM_TYPES, INTENTIONS, type RoomType, type Intention } from "@/lib/feng-shui-data";
@@ -38,6 +40,18 @@ export default function ScanScreen() {
   const [selectedIntention, setSelectedIntention] = useState<Intention | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [cameraPermission, setCameraPermission] = useState<boolean | null>(null);
+  const [showCamera, setShowCamera] = useState(false);
+  const cameraRef = useRef<Camera.CameraView>(null);
+  const [recordingVideo, setRecordingVideo] = useState(false);
+
+  // Request camera permissions on mount
+  useEffect(() => {
+    (async () => {
+      const { status } = await Camera.requestCameraPermissionsAsync();
+      setCameraPermission(status === "granted");
+    })();
+  }, []);
 
   const analyzeMutation = trpc.fengShui.analyzeRoom.useMutation({
     onSuccess: (result) => {
@@ -53,14 +67,14 @@ export default function ScanScreen() {
     },
     onError: (error) => {
       setIsAnalyzing(false);
-      Alert.alert("Analysis Failed", error.message || "Could not analyze the room. Please try again.");
+      Alert.alert("Analysis Error", error.message || "Failed to analyze room");
     },
   });
 
-  const pickImage = async () => {
+  const handlePickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
+      allowsEditing: false,
       aspect: [4, 3],
       quality: 0.8,
     });
@@ -70,274 +84,359 @@ export default function ScanScreen() {
     }
   };
 
-  const takePhoto = async () => {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      Alert.alert("Permission Required", "Camera access is needed to take photos.");
-      return;
+  const handleTakePhoto = async () => {
+    if (!cameraRef.current) return;
+
+    try {
+      const photo = await cameraRef.current.takePictureAsync({
+        quality: 0.8,
+        skipProcessing: false,
+      });
+      setSelectedImage(photo.uri);
+      setShowCamera(false);
+    } catch (error) {
+      Alert.alert("Camera Error", "Failed to capture photo");
     }
+  };
 
-    const result = await ImagePicker.launchCameraAsync({
-      allowsEditing: true,
-      aspect: [4, 3],
-      quality: 0.8,
-    });
+  const handleRecordPanorama = async () => {
+    if (!cameraRef.current) return;
 
-    if (!result.canceled) {
-      setSelectedImage(result.assets[0].uri);
+    try {
+      if (!recordingVideo) {
+        setRecordingVideo(true);
+        await cameraRef.current.recordAsync({
+          quality: Camera.VideoQuality["720"],
+          maxDuration: 10, // 10 second panorama video
+        });
+      }
+    } catch (error) {
+      Alert.alert("Recording Error", "Failed to record panorama video");
+      setRecordingVideo(false);
     }
   };
 
   const handleAnalyze = async () => {
     if (!selectedImage || !selectedRoom || !selectedIntention) {
-      Alert.alert("Missing Info", "Please select a room type, intention, and upload a photo.");
+      Alert.alert("Missing Info", "Please select room type, intention, and capture an image");
       return;
     }
 
     setIsAnalyzing(true);
-    // In a real app, you'd upload the image first and get a URL
-    // For now, we'll use the local URI (this won't work in production)
-    // TODO: Implement image upload to S3 first
-    try {
-      await analyzeMutation.mutateAsync({
-        imageUrl: selectedImage, // This should be an S3 URL in production
-        roomType: selectedRoom,
-        intention: selectedIntention,
-      });
-    } catch (error) {
-      console.error("Analysis error:", error);
-    }
+    analyzeMutation.mutate({
+      imageUri: selectedImage,
+      roomType: selectedRoom,
+      intention: selectedIntention,
+    });
   };
 
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      paddingHorizontal: 20,
+      paddingVertical: 24,
+      gap: 24,
+    },
+    header: {
+      marginBottom: 8,
+      gap: 4,
+    },
+    title: {
+      fontSize: 28,
+      fontWeight: "700",
+      color: colors.foreground,
+    },
+    subtitle: {
+      fontSize: 14,
+      color: colors.muted,
+    },
+    section: {
+      gap: 12,
+    },
+    sectionTitle: {
+      fontSize: 16,
+      fontWeight: "600",
+      color: colors.foreground,
+    },
+    optionGrid: {
+      gap: 8,
+    },
+    optionButton: {
+      backgroundColor: colors.surface,
+      borderRadius: 12,
+      padding: 16,
+      borderWidth: 2,
+      borderColor: colors.border,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+    },
+    optionButtonSelected: {
+      borderColor: colors.primary,
+      backgroundColor: colors.primary + "11",
+    },
+    optionEmoji: {
+      fontSize: 24,
+    },
+    optionText: {
+      flex: 1,
+      fontSize: 14,
+      fontWeight: "500",
+      color: colors.foreground,
+    },
+    imagePreview: {
+      width: "100%",
+      height: 200,
+      borderRadius: 12,
+      backgroundColor: colors.surface,
+      marginBottom: 16,
+    },
+    cameraContainer: {
+      width: "100%",
+      height: 300,
+      borderRadius: 12,
+      overflow: "hidden",
+      marginBottom: 16,
+      backgroundColor: colors.surface,
+    },
+    cameraControls: {
+      flexDirection: "row",
+      gap: 12,
+      justifyContent: "center",
+      marginTop: 16,
+    },
+    cameraButton: {
+      backgroundColor: colors.primary,
+      paddingVertical: 12,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      alignItems: "center",
+      flex: 1,
+    },
+    cameraButtonText: {
+      color: colors.background,
+      fontSize: 14,
+      fontWeight: "600",
+    },
+    captureButtons: {
+      gap: 12,
+    },
+    captureButton: {
+      backgroundColor: colors.primary,
+      paddingVertical: 14,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      alignItems: "center",
+      gap: 8,
+    },
+    captureButtonText: {
+      color: colors.background,
+      fontSize: 14,
+      fontWeight: "600",
+    },
+    secondaryButton: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      paddingVertical: 14,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      alignItems: "center",
+    },
+    secondaryButtonText: {
+      color: colors.foreground,
+      fontSize: 14,
+      fontWeight: "600",
+    },
+    analyzeButton: {
+      backgroundColor: colors.primary,
+      paddingVertical: 16,
+      paddingHorizontal: 20,
+      borderRadius: 8,
+      alignItems: "center",
+      marginTop: 8,
+    },
+    analyzeButtonText: {
+      color: colors.background,
+      fontSize: 16,
+      fontWeight: "700",
+    },
+    loadingContainer: {
+      alignItems: "center",
+      justifyContent: "center",
+      paddingVertical: 40,
+      gap: 12,
+    },
+    loadingText: {
+      fontSize: 14,
+      color: colors.muted,
+    },
+  });
+
+  // Show camera view
+  if (showCamera && cameraPermission) {
+    return (
+      <ScreenContainer className="flex-1 bg-background">
+        <View style={styles.container}>
+          <Camera.CameraView
+            ref={cameraRef}
+            style={styles.cameraContainer}
+            facing="back"
+            ratio="16:9"
+          />
+          <View style={styles.cameraControls}>
+            <TouchableOpacity
+              style={[styles.cameraButton, { flex: 0.5 }]}
+              onPress={() => setShowCamera(false)}
+            >
+              <Text style={styles.cameraButtonText}>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.cameraButton, { flex: 1 }]}
+              onPress={handleTakePhoto}
+            >
+              <Text style={styles.cameraButtonText}>📸 Take Photo</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.cameraButton, { flex: 1 }]}
+              onPress={handleRecordPanorama}
+            >
+              <Text style={styles.cameraButtonText}>
+                {recordingVideo ? "⏹ Stop" : "🎥 Record 360"}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </ScreenContainer>
+    );
+  }
+
   return (
-    <ScreenContainer containerClassName="bg-background">
+    <ScreenContainer className="flex-1 bg-background">
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        style={styles.container}
+        contentContainerStyle={{ flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Header */}
-        <View style={styles.header}>
-          <Text style={[styles.headerTitle, { color: colors.foreground }]}>
-            Scan Your Room
-          </Text>
-          <Text style={[styles.headerSub, { color: colors.muted }]}>
-            Upload a photo and we'll analyze the Feng Shui
-          </Text>
-        </View>
-
-        {/* Image Picker */}
-        <View style={[styles.imageCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          {selectedImage ? (
-            <>
-              <Image source={{ uri: selectedImage }} style={styles.previewImage} />
-              <TouchableOpacity
-                style={[styles.changeBtn, { backgroundColor: colors.primary }]}
-                onPress={pickImage}
-                activeOpacity={0.85}
-              >
-                <Text style={[styles.changeBtnText, { color: colors.background }]}>
-                  Change Photo
-                </Text>
-              </TouchableOpacity>
-            </>
-          ) : (
-            <>
-              <Text style={styles.uploadEmoji}>📸</Text>
-              <Text style={[styles.uploadTitle, { color: colors.foreground }]}>
-                No photo selected
-              </Text>
-              <Text style={[styles.uploadSub, { color: colors.muted }]}>
-                Take a photo or choose from your library
-              </Text>
-              <View style={styles.buttonRow}>
-                <TouchableOpacity
-                  style={[styles.actionBtn, { backgroundColor: colors.primary }]}
-                  onPress={takePhoto}
-                  activeOpacity={0.85}
-                >
-                  <Text style={styles.actionBtnText}>📷 Take Photo</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[styles.actionBtn, { backgroundColor: colors.surface, borderColor: colors.border, borderWidth: 1 }]}
-                  onPress={pickImage}
-                  activeOpacity={0.85}
-                >
-                  <Text style={[styles.actionBtnText, { color: colors.foreground }]}>
-                    🖼️ Choose Photo
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </>
-          )}
-        </View>
-
-        {/* Room Type Selection */}
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Room Type</Text>
-        <View style={styles.optionsGrid}>
-          {ROOM_TYPES.map((room) => (
-            <TouchableOpacity
-              key={room.id}
-              style={[
-                styles.optionCard,
-                {
-                  backgroundColor:
-                    selectedRoom === room.id ? colors.primary : colors.surface,
-                  borderColor:
-                    selectedRoom === room.id ? colors.primary : colors.border,
-                },
-              ]}
-              onPress={() => setSelectedRoom(room.id)}
-              activeOpacity={0.8}
-            >
-              <Text style={styles.optionEmoji}>{ROOM_EMOJIS[room.id]}</Text>
-              <Text
-                style={[
-                  styles.optionLabel,
-                  {
-                    color:
-                      selectedRoom === room.id ? colors.background : colors.foreground,
-                  },
-                ]}
-              >
-                {room.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Intention Selection */}
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-          Your Intention
-        </Text>
-        <View style={styles.optionsGrid}>
-          {INTENTIONS.map((intent) => (
-            <TouchableOpacity
-              key={intent.id}
-              style={[
-                styles.optionCard,
-                {
-                  backgroundColor:
-                    selectedIntention === intent.id ? colors.primary : colors.surface,
-                  borderColor:
-                    selectedIntention === intent.id ? colors.primary : colors.border,
-                },
-              ]}
-              onPress={() => setSelectedIntention(intent.id)}
-              activeOpacity={0.8}
-            >
-              <Text style={styles.optionEmoji}>{INTENTION_EMOJIS[intent.id]}</Text>
-              <Text
-                style={[
-                  styles.optionLabel,
-                  {
-                    color:
-                      selectedIntention === intent.id
-                        ? colors.background
-                        : colors.foreground,
-                  },
-                ]}
-              >
-                {intent.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Analyze Button */}
-        <TouchableOpacity
-          style={[
-            styles.analyzeBtn,
-            {
-              backgroundColor:
-                selectedImage && selectedRoom && selectedIntention
-                  ? colors.primary
-                  : colors.border,
-            },
-          ]}
-          onPress={handleAnalyze}
-          disabled={isAnalyzing || !selectedImage || !selectedRoom || !selectedIntention}
-          activeOpacity={0.85}
-        >
-          {isAnalyzing ? (
-            <ActivityIndicator color={colors.background} />
-          ) : (
-            <Text style={[styles.analyzeBtnText, { color: colors.background }]}>
-              ✨ Analyze Room with AI
+        <View style={styles.content}>
+          {/* Header */}
+          <View style={styles.header}>
+            <Text style={styles.title}>Scan Your Room</Text>
+            <Text style={styles.subtitle}>
+              Capture a photo or 360 panorama for AI analysis
             </Text>
+          </View>
+
+          {/* Room Type Selection */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>1. Room Type</Text>
+            <View style={styles.optionGrid}>
+              {ROOM_TYPES.map((room) => (
+                <TouchableOpacity
+                  key={room.id}
+                  style={[
+                    styles.optionButton,
+                    selectedRoom === room.id && styles.optionButtonSelected,
+                  ]}
+                  onPress={() => setSelectedRoom(room.id)}
+                >
+                  <Text style={styles.optionEmoji}>{ROOM_EMOJIS[room.id]}</Text>
+                  <Text style={styles.optionText}>{room.label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+
+          {/* Intention Selection */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>2. Your Intention</Text>
+            <View style={styles.optionGrid}>
+              {INTENTIONS.map((intention) => (
+                <TouchableOpacity
+                  key={intention.id}
+                  style={[
+                    styles.optionButton,
+                    selectedIntention === intention.id && styles.optionButtonSelected,
+                  ]}
+                  onPress={() => setSelectedIntention(intention.id)}
+                >
+                  <Text style={styles.optionEmoji}>{INTENTION_EMOJIS[intention.id]}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.optionText}>{intention.label}</Text>
+                    <Text style={{ fontSize: 12, color: colors.muted }}>
+                      {intention.description}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+
+          {/* Image Capture */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>3. Capture Image</Text>
+
+            {selectedImage && (
+              <Image
+                source={{ uri: selectedImage }}
+                style={styles.imagePreview}
+              />
+            )}
+
+            <View style={styles.captureButtons}>
+              {cameraPermission === null ? (
+                <Text style={{ color: colors.muted, textAlign: "center" }}>
+                  Requesting camera permission...
+                </Text>
+              ) : cameraPermission === false ? (
+                <Text style={{ color: colors.error, textAlign: "center" }}>
+                  Camera permission denied. Please enable in settings.
+                </Text>
+              ) : (
+                <>
+                  <TouchableOpacity
+                    style={styles.captureButton}
+                    onPress={() => setShowCamera(true)}
+                  >
+                    <Text style={styles.captureButtonText}>
+                      📷 Open Camera
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.secondaryButton}
+                    onPress={handlePickImage}
+                  >
+                    <Text style={styles.secondaryButtonText}>
+                      🖼️ Choose from Gallery
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              )}
+            </View>
+          </View>
+
+          {/* Analyze Button */}
+          {isAnalyzing ? (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color={colors.primary} />
+              <Text style={styles.loadingText}>Analyzing your room...</Text>
+            </View>
+          ) : (
+            <TouchableOpacity
+              style={styles.analyzeButton}
+              onPress={handleAnalyze}
+              disabled={!selectedImage || !selectedRoom || !selectedIntention}
+            >
+              <Text style={styles.analyzeButtonText}>
+                ✨ Analyze with AI
+              </Text>
+            </TouchableOpacity>
           )}
-        </TouchableOpacity>
-
-        {/* Info Box */}
-        <View style={[styles.infoBox, { backgroundColor: "#BFD0C122", borderColor: "#BFD0C144" }]}>
-          <Text style={[styles.infoLabel, { color: colors.muted }]}>💡 How it works</Text>
-          <Text style={[styles.infoText, { color: colors.foreground }]}>
-            Our AI analyzes your room photo to identify Feng Shui opportunities. We'll provide personalized recommendations to improve the flow of Chi in your space.
-          </Text>
         </View>
-
-        <View style={{ height: 32 }} />
       </ScrollView>
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  scrollContent: { paddingHorizontal: 20, paddingTop: 16 },
-  header: { marginBottom: 20 },
-  headerTitle: { fontSize: 28, fontWeight: "700", letterSpacing: -0.5, marginBottom: 4 },
-  headerSub: { fontSize: 14 },
-  imageCard: {
-    borderRadius: 20,
-    borderWidth: 1,
-    padding: 24,
-    marginBottom: 24,
-    alignItems: "center",
-    gap: 12,
-  },
-  previewImage: { width: "100%", height: 200, borderRadius: 16, marginBottom: 12 },
-  changeBtn: { paddingVertical: 12, paddingHorizontal: 24, borderRadius: 50 },
-  changeBtnText: { fontSize: 14, fontWeight: "700" },
-  uploadEmoji: { fontSize: 48, marginBottom: 8 },
-  uploadTitle: { fontSize: 18, fontWeight: "700" },
-  uploadSub: { fontSize: 13, textAlign: "center" },
-  buttonRow: { flexDirection: "row", gap: 10, marginTop: 12, width: "100%" },
-  actionBtn: {
-    flex: 1,
-    paddingVertical: 12,
-    borderRadius: 50,
-    alignItems: "center",
-  },
-  actionBtnText: { color: "#fff", fontSize: 14, fontWeight: "700" },
-  sectionTitle: { fontSize: 18, fontWeight: "700", marginBottom: 12 },
-  optionsGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-    marginBottom: 24,
-  },
-  optionCard: {
-    width: "48%",
-    paddingVertical: 16,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    alignItems: "center",
-    gap: 6,
-  },
-  optionEmoji: { fontSize: 28 },
-  optionLabel: { fontSize: 13, fontWeight: "600" },
-  analyzeBtn: {
-    paddingVertical: 16,
-    borderRadius: 50,
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  analyzeBtnText: { fontSize: 16, fontWeight: "700" },
-  infoBox: {
-    borderRadius: 16,
-    borderWidth: 1,
-    padding: 16,
-    gap: 8,
-  },
-  infoLabel: { fontSize: 13, fontWeight: "600" },
-  infoText: { fontSize: 13, lineHeight: 20 },
-});
