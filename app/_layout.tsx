@@ -8,6 +8,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { ThemeProvider } from "@/lib/theme-provider";
+import { AnimatedSplashScreen } from "@/components/animated-splash-screen";
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -50,9 +51,19 @@ function RootLayoutNav() {
 }
 
 export default function RootLayout() {
+  const [showSplash, setShowSplash] = useState(true);
+
   useEffect(() => {
     SplashScreen.hideAsync();
   }, []);
+
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+  };
+
+  if (showSplash) {
+    return <AnimatedSplashScreen onComplete={handleSplashComplete} />;
+  }
 
   return (
     <ThemeProvider>

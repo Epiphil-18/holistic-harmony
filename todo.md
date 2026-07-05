@@ -64,3 +64,10 @@
 - [x] Test camera permissions on iOS and Android
 - [ ] Push code to GitHub repository
 - [ ] Generate Expo Go QR code for device testing
+
+## Animated Splash Screen — Balance Energy Flow
+
+- [x] Create AnimatedSplashScreen component with Balance Energy Flow animations
+- [x] Integrate splash screen into app/_layout.tsx
+- [x] Test splash screen animation sequence on mobile and web
+- [x] Verify splash screen displays on app launch and transitions smoothly to onboarding/home

@@ -101,7 +101,7 @@ export default function GuidancePlayerScreen() {
     return null;
   }, [analysis]);
 
-  const steps: GuidanceStep[] = analysisData?.recommendations || SAMPLE_GUIDANCE;
+  const steps: GuidanceStep[] = analysisData?.recommendations || [];
   const chiScore = analysisData?.chiScore;
   const step = steps[currentStep];
   const progress = (currentStep / steps.length) * 100;

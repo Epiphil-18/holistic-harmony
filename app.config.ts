@@ -28,11 +28,11 @@ const schemeFromBundleId = `manus${timestamp}`;
 
 const env = {
   // App branding - update these values directly (do not use env vars)
-  appName: "QiSpace",
+  appName: "Holistic Harmony",
   appSlug: "qispace",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663661736000/FT8QcsxzCXdq2hQWebmKEq/qispace_logo-bAhHjT2Z3UNVeygEtTJcNa.png",
+  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663661736000/FT8QcsxzCXdq2hQWebmKEq/icon-24i66GvYGUmaRh6pQGbNah.webp",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
@@ -46,7 +46,6 @@ const config: ExpoConfig = {
   icon: "./assets/images/icon.png",
   scheme: env.scheme,
   userInterfaceStyle: "automatic",
-  newArchEnabled: true,
   ios: {
     supportsTablet: true,
     bundleIdentifier: env.iosBundleId,
@@ -61,7 +60,7 @@ const config: ExpoConfig = {
       backgroundImage: "./assets/images/android-icon-background.png",
       monochromeImage: "./assets/images/android-icon-monochrome.png",
     },
-    edgeToEdgeEnabled: true,
+    // edgeToEdgeEnabled moved to newArchEnabled in Expo 56
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
     permissions: ["POST_NOTIFICATIONS"],

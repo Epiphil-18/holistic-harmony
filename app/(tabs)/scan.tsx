@@ -45,13 +45,15 @@ export default function ScanScreen() {
   const cameraRef = useRef<Camera.CameraView>(null);
   const [recordingVideo, setRecordingVideo] = useState(false);
 
-  // Request camera permissions on mount
+  // Request camera permissions using the hook
+  const [cameraPermissionStatus, requestCameraPermission] = Camera.useCameraPermissions();
   useEffect(() => {
-    (async () => {
-      const { status } = await Camera.requestCameraPermissionsAsync();
-      setCameraPermission(status === "granted");
-    })();
-  }, []);
+    if (cameraPermissionStatus) {
+      setCameraPermission(cameraPermissionStatus.granted);
+    } else {
+      requestCameraPermission();
+    }
+  }, [cameraPermissionStatus, requestCameraPermission]);
 
   const analyzeMutation = trpc.fengShui.analyzeRoom.useMutation({
     onSuccess: (result) => {

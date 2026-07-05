@@ -161,7 +161,7 @@ export default function HomeScreen() {
         <View style={styles.content}>
           {/* Header */}
           <View>
-            <Text style={styles.greeting}>Welcome to QiSpace</Text>
+            <Text style={styles.greeting}>Welcome to Holistic Harmony</Text>
             <Text style={styles.subGreeting}>Your AI-powered Feng Shui guide</Text>
           </View>
 
@@ -169,7 +169,7 @@ export default function HomeScreen() {
           <View style={styles.card}>
             <Text style={styles.cardTitle}>📸 Scan Your Room</Text>
             <Text style={styles.cardDesc}>
-              Upload a photo of your space. QiSpace's AI will analyze the layout and provide personalized Feng Shui recommendations.
+              Upload a photo of your space. Holistic Harmony's AI will analyze the layout and provide personalized Feng Shui recommendations.
             </Text>
             <TouchableOpacity
               style={styles.button}
