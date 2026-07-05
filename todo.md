@@ -71,3 +71,11 @@
 - [x] Integrate splash screen into app/_layout.tsx
 - [x] Test splash screen animation sequence on mobile and web
 - [x] Verify splash screen displays on app launch and transitions smoothly to onboarding/home
+
+## Logo Design — HH Monogram with Golden Circle
+
+- [x] Generate Holistic Harmony logo with golden circle border and HH monogram
+- [x] Add watermark effect at 30% opacity for subtle branding
+- [x] Optimize logo for app icon, splash screen, and web favicon
+- [x] Update app.config.ts with new logo URL
+- [x] Verify logo displays correctly across all platforms

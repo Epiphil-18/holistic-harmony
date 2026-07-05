@@ -32,7 +32,7 @@ const env = {
   appSlug: "qispace",
   // S3 URL of the app logo - set this to the URL returned by generate_image when creating custom logo
   // Leave empty to use the default icon from assets/images/icon.png
-  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663661736000/FT8QcsxzCXdq2hQWebmKEq/icon-24i66GvYGUmaRh6pQGbNah.webp",
+  logoUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663661736000/FT8QcsxzCXdq2hQWebmKEq/holistic-harmony-logo-YB5CGRkEvXDKVEFx2LVcD4.webp",
   scheme: schemeFromBundleId,
   iosBundleId: bundleId,
   androidPackage: bundleId,
