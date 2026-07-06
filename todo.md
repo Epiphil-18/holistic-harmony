@@ -91,3 +91,10 @@
 - [x] Fix onboarding skip/complete not navigating to home screen
 - [x] Add delay after AsyncStorage.setItem to ensure sync before navigation
 - [x] Test onboarding flow end-to-end
+
+## Branding — HH Watermark on Home Screen
+
+- [x] Add HH monogram as 30% opacity watermark to home screen background
+- [x] Position watermark centered behind all content
+- [x] Ensure watermark doesn't interfere with user interactions (pointerEvents: none)
+- [x] Test watermark renders correctly with theme colors

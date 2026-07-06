@@ -4,6 +4,7 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
+  Image,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
@@ -152,7 +153,33 @@ export default function HomeScreen() {
   });
 
   return (
-    <ScreenContainer className="flex-1 bg-background">
+    <ScreenContainer className="flex-1 bg-background" style={{ overflow: "hidden" }}>
+      {/* HH Watermark Background */}
+      <View
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          justifyContent: "center",
+          alignItems: "center",
+          opacity: 0.3,
+          pointerEvents: "none",
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 200,
+            fontWeight: "700",
+            color: colors.primary,
+            opacity: 0.3,
+          }}
+        >
+          HH
+        </Text>
+      </View>
+
       <ScrollView
         style={styles.container}
         contentContainerStyle={{ flexGrow: 1 }}
