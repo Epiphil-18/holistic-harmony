@@ -98,3 +98,10 @@
 - [x] Position watermark centered behind all content
 - [x] Ensure watermark doesn't interfere with user interactions (pointerEvents: none)
 - [x] Test watermark renders correctly with theme colors
+
+## Bug Fixes — Scan Screen Missing Camera/Upload UI
+
+- [x] Fix missing React imports (useState, useRef, useEffect) in Scan screen
+- [x] Restore camera and gallery upload functionality
+- [x] Verify all capture buttons render correctly
+- [x] Test Scan flow end-to-end
