@@ -55,7 +55,10 @@ export default function OnboardingScreen() {
 
   const handleBegin = async () => {
     await AsyncStorage.setItem("qispace_onboarded", "true");
-    router.replace("/(tabs)");
+    // Small delay to ensure AsyncStorage is synced before navigation
+    setTimeout(() => {
+      router.replace("/(tabs)");
+    }, 100);
   };
 
   const handleScroll = (e: any) => {

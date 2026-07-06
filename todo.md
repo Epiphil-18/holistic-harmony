@@ -85,3 +85,9 @@
 - [x] Fix tRPC context error by wrapping app with trpc.Provider and QueryClientProvider
 - [x] Initialize tRPC client and QueryClient in root layout
 - [x] Verify Scan screen can now use tRPC mutations
+
+## Bug Fixes — Onboarding Navigation
+
+- [x] Fix onboarding skip/complete not navigating to home screen
+- [x] Add delay after AsyncStorage.setItem to ensure sync before navigation
+- [x] Test onboarding flow end-to-end
