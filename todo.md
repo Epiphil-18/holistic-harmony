@@ -79,3 +79,9 @@
 - [x] Optimize logo for app icon, splash screen, and web favicon
 - [x] Update app.config.ts with new logo URL
 - [x] Verify logo displays correctly across all platforms
+
+## Bug Fixes — tRPC Integration
+
+- [x] Fix tRPC context error by wrapping app with trpc.Provider and QueryClientProvider
+- [x] Initialize tRPC client and QueryClient in root layout
+- [x] Verify Scan screen can now use tRPC mutations
